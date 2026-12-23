@@ -1,0 +1,287 @@
+/* ---------- Colour palette and fonts ---------- */
+:root {
+  --green: #12372f;      /* main colour */
+  --red: #8c2f39;        /* accent */
+  --paper: #f3f6f4;      /* light background */
+  --white: #ffffff;
+  --text: #22302c;
+  --muted: #566661;
+  --line: #cfd8d4;
+
+  --heading-font: "Marcellus", Georgia, serif;
+  --body-font: "Figtree", Arial, sans-serif;
+}
+
+/* ---------- Element selectors ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;   /* stops the sticky navbar covering headings */
+}
+
+body {
+  font-family: var(--body-font);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--white);
+}
+
+h1, h2, h3 {
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+h1, h2 {
+  font-family: var(--heading-font);
+}
+
+h1 { font-size: clamp(3rem, 9vw, 5.5rem); }
+h2 { font-size: 2.2rem; color: var(--green); margin-bottom: 24px; }
+h3 { font-size: 1.2rem; font-weight: 600; color: var(--green); margin-bottom: 8px; }
+
+section { padding: 72px 0; }
+
+a { color: inherit; }
+
+a:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+
+/* ---------- Layout ---------- */
+.container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- Navigation bar (flexbox + sticky position) ---------- */
+#navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 24px;
+  background-color: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-name {
+  font-family: var(--heading-font);
+  font-size: 1.25rem;
+  color: var(--green);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.nav-links a:hover {
+  color: var(--red);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+/* ---------- Header ---------- */
+#top {
+  position: relative;
+  padding: 88px 0 112px;
+  color: var(--white);
+  background-color: var(--green);
+}
+
+/* Measuring-tape edge, a nod to tailoring */
+#top::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22px;
+  background-image:
+    repeating-linear-gradient(to right, var(--white) 0 2px, transparent 2px 60px),
+    repeating-linear-gradient(to right, var(--white) 0 1px, transparent 1px 12px);
+  background-size: 100% 22px, 100% 11px;
+  background-position: left bottom;
+  background-repeat: no-repeat;
+  opacity: 0.6;
+}
+
+.role {
+  margin: 12px 0 24px;
+  font-size: 1.35rem;
+}
+
+.intro {
+  max-width: 620px;
+  margin-bottom: 32px;
+  color: #d5e2dd;
+}
+
+.button {
+  display: inline-block;
+  padding: 12px 26px;
+  font-weight: 600;
+  color: var(--green);
+  background-color: var(--white);
+  border-radius: 4px;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.button:hover {
+  color: var(--white);
+  background-color: var(--red);
+}
+
+.button:focus-visible { outline-color: var(--white); }
+
+/* ---------- Key results ---------- */
+#results {
+  padding: 40px 0;
+  background-color: var(--paper);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.stat strong {
+  display: block;
+  font-family: var(--heading-font);
+  font-size: 2.5rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--red);
+}
+
+.stat span { color: var(--muted); }
+
+/* ---------- Profile ---------- */
+#profile { padding-bottom: 0; }
+#profile p { max-width: 720px; font-size: 1.1rem; }
+
+/* ---------- Experience ---------- */
+.company { font-size: 1.1rem; }
+
+.company-note {
+  max-width: 720px;
+  margin-bottom: 32px;
+  color: var(--muted);
+}
+
+.job {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 24px;
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+}
+
+.dates { font-weight: 600; color: var(--red); }
+
+.job ul, #achievements ul { padding-left: 20px; }
+.job li, #achievements li { margin-bottom: 8px; }
+li::marker { color: var(--red); }
+
+/* ---------- Education ---------- */
+#education { background-color: var(--paper); }
+
+table { width: 100%; border-collapse: collapse; }
+
+th, td {
+  padding: 16px 16px 16px 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+th { font-weight: 600; color: var(--green); }
+
+.years {
+  padding-right: 0;
+  text-align: right;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+/* ---------- Skill cards ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  transition: border-color 0.2s;
+}
+
+.card:hover { border-color: var(--red); }
+
+/* ---------- Achievements ---------- */
+#achievements { padding-top: 0; }
+#achievements ul { max-width: 760px; }
+
+/* ---------- Footer ---------- */
+#contact {
+  padding: 56px 0;
+  color: var(--white);
+  background-color: var(--green);
+}
+
+#contact h2 { color: var(--white); margin-bottom: 12px; }
+#contact a { font-size: 1.2rem; text-underline-offset: 5px; }
+#contact a:focus-visible { outline-color: var(--white); }
+
+/* ---------- Tablets and phones ---------- */
+@media (max-width: 760px) {
+  html { scroll-padding-top: 100px; }
+
+  #navbar {
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 12px;
+  }
+
+  .nav-links { flex-wrap: wrap; justify-content: center; gap: 2px 14px; }
+  .nav-links a { font-size: 0.9rem; }
+
+  section { padding: 52px 0; }
+  #top { padding: 56px 0 80px; }
+
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .cards { grid-template-columns: 1fr; }
+  .job { grid-template-columns: 1fr; gap: 6px; }
+
+  tr { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  th, td { display: block; padding: 0; border: none; }
+  .years { text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
